@@ -1,0 +1,153 @@
+/* ======================
+   Shop Category Page
+   ====================== */
+
+.shopcategory-banner {
+  display: block;
+  margin: 30px auto;
+  width: 85%;
+  max-height: 350px;
+  object-fit: cover;
+  border-radius: 14px;
+  box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+}
+
+/* Sorting + Index Row */
+.shopcategory-indexSort {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin: 25px 8%;
+  font-size: 15px;
+  color: #333;
+  flex-wrap: wrap; /* ✅ prevents overflow */
+  gap: 12px;
+}
+
+.shopcategory-indexSort p {
+  margin: 0;
+}
+
+.shopcategory-indexSort p span {
+  font-weight: 600;
+  color: #111;
+}
+
+.shopcategory-sort {
+  padding: 10px 20px;
+  border-radius: 8px;
+  border: 1px solid #bbb;
+  background: #fff;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  transition: all 0.3s ease;
+}
+
+.shopcategory-sort:hover {
+  border-color: #666;
+  background: #f8f8f8;
+}
+
+/* ======================
+   Product Flex Layout
+   ====================== */
+.shopcategory-product {
+  display: flex;
+  flex-wrap: wrap; /* ✅ allows wrapping */
+  justify-content: flex-start; /* items start left */
+  gap: 30px; /* space between cards */
+  margin: 30px 8%;
+}
+
+/* Product Card */
+.shopcategory-product .item {
+  flex: 1 1 calc(25% - 30px); /* ✅ 4 items per row */
+  max-width: calc(25% - 30px);
+  border: 1px solid #eee;
+  border-radius: 10px;
+  background: #fff;
+  padding: 15px;
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+  cursor: pointer;
+  box-sizing: border-box;
+}
+
+.shopcategory-product .item img {
+  width: 100%;
+  height: 220px;
+  object-fit: contain;
+  margin-bottom: 12px;
+}
+
+.shopcategory-product .item:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 8px 18px rgba(0,0,0,0.1);
+}
+
+/* Load More Button */
+.shopcategory-loadmore {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin: 50px auto;
+  width: 240px;
+  height: 65px;
+  border-radius: 40px;
+  background: #f0f0f0;
+  color: #555;
+  font-size: 17px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.shopcategory-loadmore:hover {
+  background: #222;
+  color: #fff;
+}
+
+/* ======================
+   Responsive
+   ====================== */
+
+/* Laptop / Small desktop */
+@media (max-width: 1200px) {
+  .shopcategory-product .item {
+    flex: 1 1 calc(33.33% - 30px); /* 3 per row */
+    max-width: calc(33.33% - 30px);
+  }
+}
+
+/* Tablet */
+@media (max-width: 900px) {
+  .shopcategory-product .item {
+    flex: 1 1 calc(50% - 30px); /* 2 per row */
+    max-width: calc(50% - 30px);
+  }
+}
+
+/* Mobile */
+@media (max-width: 600px) {
+  .shopcategory-product .item {
+    flex: 1 1 100%; /* 1 per row */
+    max-width: 100%;
+  }
+
+  .shopcategory-banner {
+    width: 95%;
+    max-height: 220px;
+  }
+
+  .shopcategory-sort {
+    width: 100%;
+    justify-content: center;
+  }
+
+  .shopcategory-loadmore {
+    width: 180px;
+    height: 55px;
+    font-size: 15px;
+  }
+}
